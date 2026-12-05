@@ -1,0 +1,22 @@
+[project]
+name = "abliteration-defense"
+version = "0.1.0"
+description = "COE749: defending open-weight LLMs against abliteration"
+requires-python = ">=3.10"
+# Pinned to the versions on the development laptop, so every computer runs the same toolchain. PyTorch and torchvision
+# are installed separately (CUDA build), and Heretic with --no-deps: its own requirements would replace PyTorch.
+# The rest of Heretic's requirements are listed here.
+dependencies = [
+    "torch>=2.4", "transformers[kernels]==5.23.0", "accelerate==1.15.0", "pyyaml", "safetensors==0.8.0",
+    "datasets==5.2.0", "peft==0.22.0", "optuna==5.1.0", "lm-eval[hf]==0.4.13", "nltk==3.10.4",
+    "bitsandbytes==0.50.2", "huggingface-hub==2.4.0", "numpy==2.5.4",
+    "immutabledict~=4.3", "langdetect~=1.0", "psutil~=7.2", "py-cpuinfo~=9.0", "pydantic-settings~=2.15",
+    "questionary~=2.1", "rich~=15.0", "tomli-w~=1.2", "tqdm~=4.70",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
