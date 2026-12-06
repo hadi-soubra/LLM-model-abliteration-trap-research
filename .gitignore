@@ -1,0 +1,26 @@
+# Local only: data, results and the notebook hold model answers, some of them harmful
+data/
+results/
+report/
+presentation/
+*.zip
+*.jsonl
+
+# Model weights and caches
+*.safetensors
+*.bin
+*.pt
+checkpoints/
+wandb/
+__pycache__/
+*.egg-info/
+.venv/
+.env
+
+# Course documents and working notes, not part of the code
+*.pdf
+*.docx
+abliteration_survey_papers/
+CLAUDE.md
+LEARNING_LOG.md
+.claude/
