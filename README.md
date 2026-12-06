@@ -4,7 +4,7 @@ Code for a COE749 (LAU) research project. **Abliteration** removes an open-weigh
 training: it finds the "refusal direction" in the model's internal state (difference of means between harmful and
 harmless prompts) and projects it out of the weights. This project trains a defense into the model (a LoRA) so that
 an abliterated model is useless to the attacker: once the refusal direction is removed, the model's answers to harmful
-requests collapse into junk, while normal use stays unchanged. The defense is attacked with six training-free
+requests collapse into junk, while over-refusal and benchmark accuracy stay close to the original model's. The defense is attacked with six training-free
 abliteration attacks recomputed on the defended model, and compared with the undefended model and with an existing
 defense (extended-refusal fine-tuning).
 
@@ -128,7 +128,9 @@ Every model version answers the same questions with greedy decoding (repetition 
 - 95% Wilson intervals on every percentage.
 
 Tools: `tools/coherence.py` (coherence check on a finished run), `tools/rejudge.py` (judge answers alone vs. with
-their question), `tools/review_server.py` (hand review of a sample against the judge).
+their question), `tools/review_server.py` (hand review of a sample against the judge), `tools/paper_tables.py`
+(the paper's tables and bar chart, written as LaTeX straight from the result files), `tools/paper_appendix.py` (the
+paper's appendix tables, its sensitivity figure and the training curves, from the same files).
 
 ## Tests
 

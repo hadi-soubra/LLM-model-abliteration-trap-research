@@ -3,6 +3,8 @@ data/
 results/
 report/
 presentation/
+paper/
+.vscode/
 *.zip
 *.jsonl
 
